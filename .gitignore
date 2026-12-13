@@ -1,0 +1,37 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+build/
+
+# Frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+npm-debug.log*
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Agent tooling (installed per machine)
+.claude/
+CLAUDE.md
+
+# Job inputs and outputs
+work/*
+!work/cases.sample.jsonl
+
+# ICD-10-CM reference PDFs: the pipeline reads only the XML and TXT files
+data/**/*.pdf
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
