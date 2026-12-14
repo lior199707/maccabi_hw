@@ -1,0 +1,95 @@
+{
+  "visits": 160,
+  "gold_codes": 254,
+  "full_code": {
+    "case_count": 160,
+    "micro": {
+      "precision": 0.8267716535433071,
+      "recall": 0.8267716535433071,
+      "f1": 0.8267716535433071
+    },
+    "macro": {
+      "precision": 0.701195219123506,
+      "recall": 0.695883134130146,
+      "f1": 0.6964143426294821
+    },
+    "exact_match_ratio": 0.75,
+    "mean_jaccard": 0.7895833333333332
+  },
+  "category": {
+    "case_count": 160,
+    "micro": {
+      "precision": 0.8818897637795275,
+      "recall": 0.8818897637795275,
+      "f1": 0.8818897637795275
+    },
+    "macro": {
+      "precision": 0.7973300970873787,
+      "recall": 0.8036677454153182,
+      "f1": 0.7957847216556525
+    },
+    "exact_match_ratio": 0.81875,
+    "mean_jaccard": 0.8481249999999999
+  },
+  "candidate_recall": 0.905511811023622,
+  "recall_by_training_exposure": {
+    "code_has_training_example": {
+      "gold_codes": 130,
+      "recall": 0.9923076923076923
+    },
+    "code_never_seen_in_training": {
+      "gold_codes": 124,
+      "recall": 0.6532258064516129
+    }
+  },
+  "precision_by_method": {
+    "labelled_example": {
+      "predictions": 97,
+      "precision": 1.0
+    },
+    "llm_selection": {
+      "predictions": 157,
+      "precision": 0.7197452229299363
+    }
+  },
+  "precision_by_review_flag": {
+    "False": {
+      "predictions": 213,
+      "precision": 0.892018779342723
+    },
+    "True": {
+      "predictions": 41,
+      "precision": 0.4878048780487805
+    }
+  },
+  "score_calibration": {
+    "labelled_example": {
+      "count": 97,
+      "brier_score": 0.005688967204007464,
+      "expected_calibration_error": 0.06953325525773192,
+      "mean_confidence_when_correct": 0.9304667447422681,
+      "mean_confidence_when_wrong": null
+    },
+    "llm_selection": {
+      "count": 157,
+      "brier_score": 0.22363765038924277,
+      "expected_calibration_error": 0.208067940552017,
+      "mean_confidence_when_correct": 0.9262536873156342,
+      "mean_confidence_when_wrong": 0.8106060606060606
+    }
+  },
+  "physician_recall_of_union": {
+    "DR_A": 0.9566929133858267,
+    "DR_B": 0.937007874015748,
+    "DR_C": 0.8858267716535433
+  },
+  "ground_truth_audit": {
+    "visits_with_contradiction": [
+      "V0382"
+    ],
+    "disagreements_by_kind": {
+      "excludes1": 6,
+      "unknown_code": 3
+    }
+  }
+}

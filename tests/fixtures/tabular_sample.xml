@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ICD10CM.tabular>
+  <version>2027</version>
+  <chapter>
+    <name>6</name>
+    <desc>Diseases of the nervous system (G00-G99)</desc>
+    <section id="G40-G47">
+      <desc>Episodic and paroxysmal disorders (G40-G47)</desc>
+      <diag>
+        <name>G43</name>
+        <desc>Migraine</desc>
+        <excludes1>
+          <note>headache NOS (R51.9)</note>
+        </excludes1>
+        <diag>
+          <name>G43.0</name>
+          <desc>Migraine without aura</desc>
+          <inclusionTerm>
+            <note>Common migraine</note>
+          </inclusionTerm>
+          <excludes1>
+            <note>chronic migraine without aura (G43.7-)</note>
+          </excludes1>
+          <diag>
+            <name>G43.00</name>
+            <desc>Migraine without aura, not intractable</desc>
+            <diag>
+              <name>G43.009</name>
+              <desc>Migraine without aura, not intractable, without status migrainosus</desc>
+            </diag>
+          </diag>
+        </diag>
+        <diag>
+          <name>G43.7</name>
+          <desc>Chronic migraine without aura</desc>
+          <diag>
+            <name>G43.70</name>
+            <desc>Chronic migraine without aura, not intractable</desc>
+            <diag>
+              <name>G43.709</name>
+              <desc>Chronic migraine without aura, not intractable, without status migrainosus</desc>
+            </diag>
+          </diag>
+        </diag>
+      </diag>
+    </section>
+  </chapter>
+  <chapter>
+    <name>18</name>
+    <desc>Symptoms, signs and abnormal clinical and laboratory findings (R00-R99)</desc>
+    <section id="R50-R69">
+      <desc>General symptoms and signs (R50-R69)</desc>
+      <diag>
+        <name>R51</name>
+        <desc>Headache</desc>
+        <diag>
+          <name>R51.9</name>
+          <desc>Headache, unspecified</desc>
+          <inclusionTerm>
+            <note>Facial pain NOS</note>
+          </inclusionTerm>
+        </diag>
+      </diag>
+    </section>
+  </chapter>
+  <chapter>
+    <name>19</name>
+    <desc>Injury, poisoning and certain other consequences of external causes (S00-T88)</desc>
+    <section id="S50-S59">
+      <desc>Injuries to the elbow and forearm (S50-S59)</desc>
+      <diag>
+        <name>S52</name>
+        <desc>Fracture of forearm</desc>
+        <sevenChrDef>
+          <extension char="A">initial encounter for closed fracture</extension>
+          <extension char="D">subsequent encounter for closed fracture with routine healing</extension>
+        </sevenChrDef>
+        <diag>
+          <name>S52.5</name>
+          <desc>Fracture of lower end of radius</desc>
+          <diag>
+            <name>S52.50</name>
+            <desc>Unspecified fracture of the lower end of radius</desc>
+            <diag>
+              <name>S52.501</name>
+              <desc>Unspecified fracture of the lower end of right radius</desc>
+            </diag>
+            <diag>
+              <name>S52.502</name>
+              <desc>Unspecified fracture of the lower end of left radius</desc>
+            </diag>
+          </diag>
+          <diag>
+            <name>S52.51</name>
+            <desc>Fracture of radial styloid process</desc>
+            <diag>
+              <name>S52.511</name>
+              <desc>Displaced fracture of right radial styloid process</desc>
+            </diag>
+          </diag>
+        </diag>
+      </diag>
+    </section>
+    <section id="T36-T50">
+      <desc>Poisoning by drugs (T36-T50)</desc>
+      <diag>
+        <name>T36</name>
+        <desc>Poisoning by systemic antibiotics</desc>
+        <sevenChrDef>
+          <extension char="A">initial encounter</extension>
+        </sevenChrDef>
+        <diag>
+          <name>T36.0</name>
+          <desc>Poisoning by penicillins</desc>
+        </diag>
+      </diag>
+    </section>
+  </chapter>
+</ICD10CM.tabular>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ICD10CM.index>
+  <letter>
+    <title>H</title>
+    <mainTerm>
+      <title>Headache</title>
+      <code>R51.9</code>
+      <term level="1">
+        <title>chronic daily</title>
+        <code>R51.9</code>
+      </term>
+      <term level="1">
+        <title>migraine<nemod>(type)</nemod></title>
+        <see>Migraine</see>
+        <term level="2">
+          <title>chronic</title>
+          <code>G43.7-</code>
+        </term>
+      </term>
+    </mainTerm>
+    <mainTerm>
+      <title>Hemicrania</title>
+      <code>G43.-</code>
+    </mainTerm>
+  </letter>
+</ICD10CM.index>

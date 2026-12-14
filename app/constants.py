@@ -1,0 +1,61 @@
+from __future__ import annotations
+
+APPLICATION_NAME = "icd-coder"
+
+EXIT_SUCCESS = 0
+EXIT_DOMAIN_ERROR = 1
+EXIT_UNEXPECTED_ERROR = 2
+
+# ICD-10-CM code anatomy
+CATEGORY_LENGTH = 3
+SEVENTH_CHARACTER_STEM_LENGTH = 6
+FULL_CODE_LENGTH = 7
+PLACEHOLDER_CHARACTER = "X"
+# Chapter 18: symptoms, signs and abnormal findings not elsewhere classified
+SYMPTOM_CHAPTER_LETTER = "R"
+CODE_SEPARATOR = "."
+INDEX_CODE_TRUNCATION_MARK = "-"
+
+# Artifact file names inside the index directory
+CATALOG_FILE_NAME = "catalog.jsonl"
+INDEX_MANIFEST_FILE_NAME = "index_manifest.json"
+BOILERPLATE_FILE_NAME = "boilerplate.json"
+LEXICAL_INDEX_DIR_NAME = "bm25"
+LEXICAL_INDEX_CODES_FILE_NAME = "codes.json"
+
+VECTOR_PAYLOAD_CODE_KEY = "code"
+VECTOR_PAYLOAD_VISIT_KEY = "visit_id"
+VECTOR_PAYLOAD_TEXT_KEY = "text"
+VECTOR_UPSERT_BATCH_SIZE = 512
+
+LEXICAL_STOPWORDS_LANGUAGE = "en"
+
+OLLAMA_CHAT_ENDPOINT = "/api/chat"
+OLLAMA_ROLE_SYSTEM = "system"
+OLLAMA_ROLE_USER = "user"
+
+SEARCH_TEXT_SYNONYMS_LABEL = "Also described as"
+SEARCH_TEXT_CATEGORY_LABEL = "Category"
+
+FILE_ENCODING = "utf-8"
+
+API_HEALTH_PATH = "/api/health"
+API_CLASSIFY_PATH = "/api/classify"
+API_VISITS_PATH = "/api/visits"
+API_EVALUATION_PATH = "/api/evaluation"
+MAX_VISITS_PAGE = 600
+API_STATUS_OK = "ok"
+MAX_CASE_TEXT_CHARS = 20000
+
+CALIBRATION_BINS = 10
+CONFIDENCE_FIT_L2_PENALTY = 0.01
+CONFIDENCE_FIT_ITERATIONS = 5000
+CONFIDENCE_FIT_LEARNING_RATE = 0.5
+
+# Assignment CSV layout
+CSV_ENCODING = "utf-8-sig"
+VISIT_ID_COLUMN = "visit_id"
+VISIT_NOTE_COLUMN = "note_text"
+ANNOTATION_ANNOTATOR_COLUMN = "annotator_id"
+ANNOTATION_RANK_COLUMN = "annotation_rank"
+ANNOTATION_CODE_COLUMN = "icd10cm_code"

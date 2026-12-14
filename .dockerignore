@@ -1,0 +1,8 @@
+# The backend image needs only pyproject.toml, uv.lock and app/.
+# Allow-list: ignore everything, then re-include what the Dockerfile copies.
+*
+!pyproject.toml
+!uv.lock
+!app/
+**/__pycache__/
+**/*.py[cod]

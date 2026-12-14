@@ -1,0 +1,42 @@
+# Overlay for hosts with an NVIDIA GPU and the NVIDIA Container Toolkit. It switches to a larger
+# LLM and moves the LLM and the reranker to the GPU:
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+x-gpu: &gpu
+  resources:
+    reservations:
+      devices:
+        - driver: nvidia
+          count: all
+          capabilities: [gpu]
+
+x-gpu-env: &gpu-env
+  LLM_MODEL: ${GPU_LLM_MODEL:-gemma3:12b}
+  HF_HUB_OFFLINE: "1"
+  # The embedder stays on CPU so a 12 GB card holds the LLM and the reranker without swapping.
+  RERANKER_DEVICE: cuda
+
+services:
+  ollama:
+    image: icd-coder-ollama-gpu
+    build:
+      args:
+        LLM_MODEL: ${GPU_LLM_MODEL:-gemma3:12b}
+    deploy: *gpu
+
+  index-build:
+    environment:
+      <<: *gpu-env
+      JOB_NAME: build_index
+      EMBEDDING_DEVICE: cuda
+    deploy: *gpu
+
+  api:
+    environment:
+      <<: *gpu-env
+      JOB_NAME: serve_api
+      EXAMPLE_SCOPE: all
+    deploy: *gpu
+
+  jobs:
+    environment: *gpu-env
+    deploy: *gpu

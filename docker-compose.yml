@@ -1,0 +1,88 @@
+# CPU-only by default. One command:  docker compose up --build
+# Everything needed at runtime (LLM, embedding and reranker weights) is baked into the images
+# at build time, so the running stack needs no internet access.
+name: icd-coder
+
+x-app: &app
+  image: icd-coder-app
+  build: .
+  env_file:
+    - path: .env
+      required: false
+  volumes:
+    - ./data:/data:ro
+    - ./assignment_data:/assignment_data:ro
+    - ./results:/work
+    - index_artifacts:/artifacts
+
+x-app-env: &app-env
+  LLM_MODEL: ${LLM_MODEL:-gemma3:4b}
+  HF_HUB_OFFLINE: "1"
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.1
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+  ollama:
+    image: icd-coder-ollama
+    build:
+      context: .
+      dockerfile: ollama.Dockerfile
+      args:
+        LLM_MODEL: ${LLM_MODEL:-gemma3:4b}
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # One-shot: builds catalog, vectors, BM25 and the labelled-example index on first start.
+  # The code index is skipped once it exists; the small example index is always refreshed.
+  index-build:
+    <<: *app
+    environment:
+      <<: *app-env
+      JOB_NAME: build_index
+    depends_on:
+      qdrant:
+        condition: service_started
+
+  api:
+    <<: *app
+    environment:
+      <<: *app-env
+      JOB_NAME: serve_api
+      # Serving uses every labelled visit as precedent; evaluation jobs use the train split.
+      EXAMPLE_SCOPE: all
+    ports:
+      - "8001:8000"
+    depends_on:
+      index-build:
+        condition: service_completed_successfully
+      ollama:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - api
+
+  # Batch jobs: docker compose run --rm -e JOB_NAME=<job> jobs
+  jobs:
+    <<: *app
+    profiles: ["job"]
+    environment:
+      <<: *app-env
+    depends_on:
+      index-build:
+        condition: service_completed_successfully
+      ollama:
+        condition: service_healthy
+
+volumes:
+  qdrant_storage:
+  index_artifacts:

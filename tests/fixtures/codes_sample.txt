@@ -1,0 +1,10 @@
+G43009  description
+G43709  description
+R519    description
+S52501A description
+S52501D description
+S52502A description
+S52502D description
+T360XXA description
+S52511A description
+S52511D description

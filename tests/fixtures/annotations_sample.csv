@@ -1,0 +1,6 @@
+visit_id,annotator_id,annotation_rank,icd10cm_code
+V1,DR_A,1,R51.9
+V1,DR_A,2,S52.502A
+V1,DR_B,1,R51.9
+V2,DR_A,1,G43.009
+V2,DR_B,1,G43.009
