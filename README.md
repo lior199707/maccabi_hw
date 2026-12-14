@@ -90,7 +90,7 @@ generation has two phases. The first phase is an LLM that reads one Hebrew probl
 diagnosis in English, up to two alternative wordings, the side of the body, and a Hebrew quote from
 the original note as evidence.
 The second phase is an LLM that gets the original problem, the diagnosis from phase one and the
-candidate codes from THE RETRIEVAL STEP, and chooses one code. It is asked three times with the
+candidate codes from the retrieval step, and chooses one code. It is asked three times with the
 candidates in a different order, and the agreement between the answers is the confidence score.
 The application then returns a JSON for a visit ID which contains a list of codes, their
 confidence scores and the supporting evidence.
