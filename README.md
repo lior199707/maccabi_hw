@@ -85,7 +85,7 @@ top 50 similar codes by BM25, use RRF where the top 40 are kept, use a reranker 
 relevant codes against the diagnosis, and combine those top 8 with the top 8 after RRF. The search
 is done with the English diagnosis from phase one below, not with the Hebrew text.
 
-5) Each visit note is first split into its separate problems, and each problem gets one code. The
+5) First, each visit text is split into its separate problems, and each problem gets one code. The
 generation has two phases. The first phase is an LLM that reads one Hebrew problem and returns: the
 diagnosis in English, up to two alternative wordings, the side of the body, and a Hebrew quote from
 the original note as evidence.
@@ -106,8 +106,7 @@ running the application no internet access is required (fully offline).
 7) For the evaluation I used the GT union codes of the physicians and evaluated based on precision,
 recall and F1, on 160 labelled visits that were held out and not used as similar cases.
 
-* Every code with a confidence score less than 0.7 is flagged for "Manual handling" (the
-`needs_review` field) so the physicians can review it.
+* Every code with a confidence score less than 0.7 is flagged for "Manual handling" so the physicians can review it.
 
 ## Evaluation
 
